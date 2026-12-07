@@ -1,0 +1,121 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://game/ui/reference_art.gd" id="art"]
+[ext_resource type="Texture2D" path="res://assets/screens/KitchenDesign.png" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/furniture/lower_left.png" id="lower_left"]
+[ext_resource type="Texture2D" path="res://assets/furniture/right_counter.png" id="right_counter"]
+[ext_resource type="Texture2D" path="res://assets/furniture/lower_right.png" id="lower_right"]
+[ext_resource type="Texture2D" path="res://assets/furniture/top_counter.png" id="top_counter"]
+[ext_resource type="Texture2D" path="res://assets/furniture/grill.png" id="grill"]
+[ext_resource type="Texture2D" path="res://assets/furniture/oven.png" id="oven"]
+[ext_resource type="Texture2D" path="res://assets/furniture/fryer.png" id="fryer"]
+[sub_resource type="RectangleShape2D" id="North"]
+size = Vector2(990, 137)
+[sub_resource type="RectangleShape2D" id="West"]
+size = Vector2(12, 540)
+[sub_resource type="RectangleShape2D" id="East"]
+size = Vector2(12, 540)
+[sub_resource type="RectangleShape2D" id="South"]
+size = Vector2(990, 12)
+[sub_resource type="RectangleShape2D" id="Griddle"]
+size = Vector2(450, 61)
+[sub_resource type="RectangleShape2D" id="EastBench"]
+size = Vector2(214, 66)
+[sub_resource type="RectangleShape2D" id="FryerBody"]
+size = Vector2(100, 95)
+[sub_resource type="RectangleShape2D" id="LowBench"]
+size = Vector2(763, 64)
+[sub_resource type="RectangleShape2D" id="BrickOven"]
+size = Vector2(141, 109)
+[sub_resource type="RectangleShape2D" id="Gate"]
+size = Vector2(105, 31)
+[node name="Kitchen" type="Node2D"]
+y_sort_enabled = true
+[node name="Reference" type="NinePatchRect" parent="."]
+z_index = -5
+mouse_filter = 2
+script = ExtResource("art")
+texture = ExtResource("bg")
+[node name="lower_left" type="Sprite2D" parent="."]
+position = Vector2(-30.0, 506)
+scale = Vector2(0.5, 0.5)
+centered = false
+offset = Vector2(0, -203)
+texture = ExtResource("lower_left")
+[node name="right_counter" type="Sprite2D" parent="."]
+position = Vector2(740.0, 343)
+scale = Vector2(0.5, 0.5)
+centered = false
+offset = Vector2(0, -200)
+texture = ExtResource("right_counter")
+[node name="lower_right" type="Sprite2D" parent="."]
+position = Vector2(403.0, 506)
+scale = Vector2(0.5, 0.5)
+centered = false
+offset = Vector2(0, -201)
+texture = ExtResource("lower_right")
+[node name="top_counter" type="Sprite2D" parent="."]
+position = Vector2(-27.5, 221)
+scale = Vector2(0.5, 0.5)
+centered = false
+offset = Vector2(0, -201)
+texture = ExtResource("top_counter")
+[node name="grill" type="Sprite2D" parent="."]
+position = Vector2(301.0, 231)
+scale = Vector2(0.5, 0.5)
+centered = false
+offset = Vector2(0, -271)
+texture = ExtResource("grill")
+[node name="oven" type="Sprite2D" parent="."]
+position = Vector2(300.5, 496)
+scale = Vector2(0.5, 0.5)
+centered = false
+offset = Vector2(0, -387)
+texture = ExtResource("oven")
+[node name="fryer" type="Sprite2D" parent="."]
+position = Vector2(659.0, 347)
+scale = Vector2(0.5, 0.5)
+centered = false
+offset = Vector2(0, -326)
+texture = ExtResource("fryer")
+[node name="Solids" type="StaticBody2D" parent="."]
+[node name="North" type="CollisionShape2D" parent="Solids"]
+position = Vector2(495.0, 68.5)
+shape = SubResource("North")
+[node name="West" type="CollisionShape2D" parent="Solids"]
+position = Vector2(6.0, 270.0)
+shape = SubResource("West")
+[node name="East" type="CollisionShape2D" parent="Solids"]
+position = Vector2(984.0, 270.0)
+shape = SubResource("East")
+[node name="South" type="CollisionShape2D" parent="Solids"]
+position = Vector2(495.0, 541.0)
+shape = SubResource("South")
+[node name="Griddle" type="CollisionShape2D" parent="Solids"]
+position = Vector2(239.0, 199.5)
+shape = SubResource("Griddle")
+[node name="EastBench" type="CollisionShape2D" parent="Solids"]
+position = Vector2(871.0, 314.0)
+shape = SubResource("EastBench")
+[node name="FryerBody" type="CollisionShape2D" parent="Solids"]
+position = Vector2(716.0, 301.5)
+shape = SubResource("FryerBody")
+[node name="LowBench" type="CollisionShape2D" parent="Solids"]
+position = Vector2(393.5, 475.0)
+shape = SubResource("LowBench")
+[node name="BrickOven" type="CollisionShape2D" parent="Solids"]
+position = Vector2(374.5, 444.5)
+shape = SubResource("BrickOven")
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(575, 184)
+[node name="Burger" type="Marker2D" parent="."]
+position = Vector2(383, 242)
+[node name="FriedChicken" type="Marker2D" parent="."]
+position = Vector2(710, 365)
+[node name="Pizza" type="Marker2D" parent="."]
+position = Vector2(375, 382)
+[node name="Passage" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+[node name="Shape" type="CollisionShape2D" parent="Passage"]
+position = Vector2(573.5, 137.5)
+shape = SubResource("Gate")

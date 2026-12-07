@@ -1,0 +1,24 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://game/world/shift.gd" id="script"]
+[ext_resource type="PackedScene" path="res://game/world/Diner.tscn" id="diner"]
+[ext_resource type="PackedScene" path="res://game/world/Kitchen.tscn" id="kitchen"]
+[ext_resource type="PackedScene" path="res://game/world/Chef.tscn" id="chef"]
+[ext_resource type="Script" path="res://game/ui/hud.gd" id="hud"]
+[node name="Shift" type="Node2D"]
+script = ExtResource("script")
+[node name="Diner" parent="." instance=ExtResource("diner")]
+[node name="Chef" parent="Diner" instance=ExtResource("chef")]
+[node name="Kitchen" parent="." instance=ExtResource("kitchen")]
+visible = false
+[node name="Interface" type="CanvasLayer" parent="."]
+[node name="HUD" type="Control" parent="Interface"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("hud")
+[node name="Fade" type="ColorRect" parent="Interface"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+offset_top = -16.875
+color = Color(0.08,0.12,0.11,0)

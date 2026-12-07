@@ -1,0 +1,15 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://game/world/customer.gd" id="script"]
+[sub_resource type="CapsuleShape2D" id="feet"]
+radius = 6.0
+height = 24.0
+[node name="Customer" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("script")
+[node name="Feet" type="CollisionShape2D" parent="."]
+rotation = 1.5707963
+shape = SubResource("feet")
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -56.6)
+scale = Vector2(1.088, 1.088)
